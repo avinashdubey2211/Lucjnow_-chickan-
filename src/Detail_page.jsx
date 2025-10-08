@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { IoIosArrowForward } from "react-icons/io";
+import { FaInstagram, FaFacebook } from "react-icons/fa";
+
 
 
 // const products = Array.from({ length: 56 }).map((_, i) => ({
@@ -466,6 +468,17 @@ const products = [
 ];
 
 
+  const options = [
+    "Featured",
+    "Best selling",
+    "Alphabetically, A-Z",
+    "Alphabetically, Z-A",
+    "Price, low to high",
+    "Price, high to low",
+    "Date, old to new",
+    "Date, new to old",
+  ];
+
 
 const bestSellingItems = [
   { name: "Ragini Mulmul Kurta" },
@@ -521,6 +534,7 @@ const Detail_page = () => {
       ))}
     </div>
   );
+ const [selected, setSelected] = useState("Featured");
 
   const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState(1);
@@ -556,92 +570,113 @@ const Detail_page = () => {
       {/* Main Section */}
       <div className="flex flex-col md:flex-row w-full min-h-[90vh]">
         {/* Left Section */}
-        <div className="w-full md:w-[20%] bg-[#dab6a2] p-6 md:p-8" data-aos="fade-right">
-      {/* Availability */}
-      <div className="mb-6 cursor-pointer" onClick={() => toggleExpand("availability")}>
-        <div className="flex justify-between items-center text-[#17595f] font-semibold">
-          <span>Availability</span>
-          <IoIosArrowForward
-            className={`transition-transform duration-300 ${
-              expanded.availability ? "rotate-90 text-[#17595f]" : "rotate-0 text-[#17595f]"
-            }`}
-          />
-        </div>
-        {renderCheckboxList("availability", filters.availability)}
-      </div>
-
-      {/* Price */}
-      <div className="mb-6 cursor-pointer " onClick={() => toggleExpand("price")}>
-        <div className="flex justify-between  items-center text-[#17595f] font-semibold">
-          <span>Price</span>
-          <IoIosArrowForward
-            className={`transition-transform duration-300 ${
-              expanded.price ? "rotate-90 text-[#17595f]" : "rotate-0 text-[#17595f]"
-            }`}
-          />
-        </div>
-        {expanded.price && (
-          <div className="mt-2 bg-white p-4 rounded">
-            <div className="flex justify-between  text-sm text-[#17595f] mb-2">
-              <span>Rs. {price[0]}</span>
-              <span>Rs. {price[1]}</span>
-            </div>
-            <input
-              type="range"
-              min="0"
-              max="2999"
-              value={price[1]}
-              onChange={(e) => setPrice([0, +e.target.value])}
-              className="w-full"
-            />
-          </div>
-        )}
-      </div>
-
-      {/* Product Type */}
-      <div className="mb-6 cursor-pointer" onClick={() => toggleExpand("productType")}>
-        <div className="flex justify-between items-center text-[#17595f] font-semibold">
-          <span>Product Type</span>
-          <IoIosArrowForward
-            className={`transition-transform duration-300 ${
-              expanded.productType ? "rotate-90 text-[#17595f]" : "rotate-0 text-[#17595f]"
-            }`}
-          />
-        </div>
-        {renderCheckboxList("productType", filters.productType)}
-      </div>
-
-      {/* More Filters */}
-      <div className="mb-6 cursor-pointer" onClick={() => toggleExpand("moreFilters")}>
-        <div className="flex justify-between items-center text-[#17595f] font-semibold">
-          <span>More Filters</span>
-          <IoIosArrowForward
-            className={`transition-transform duration-300 ${
-              expanded.moreFilters ? "rotate-90 text-[#17595f]" : "rotate-0 text-[#17595f]"
-            }`}
-          />
-        </div>
-        {renderCheckboxList("moreFilters", filters.moreFilters)}
-      </div>
+     <div
+  className="w-full sm:w-1/2 md:w-[25%] lg:w-[20%] bg-[#dab6a2] p-4 sm:p-6 md:p-8"
+  data-aos="fade-right"
+>
+  {/* Availability */}
+  <div className="mb-4 sm:mb-6 cursor-pointer" onClick={() => toggleExpand("availability")}>
+    <div className="flex justify-between items-center text-[#17595f] font-semibold">
+      <span>Availability</span>
+      <IoIosArrowForward
+        className={`transition-transform duration-300 ${
+          expanded.availability ? "rotate-90 text-[#17595f]" : "rotate-0 text-[#17595f]"
+        }`}
+      />
     </div>
+    {renderCheckboxList("availability", filters.availability)}
+  </div>
+
+  {/* Price */}
+  <div className="mb-4 sm:mb-6 cursor-pointer" onClick={() => toggleExpand("price")}>
+    <div className="flex justify-between items-center text-[#17595f] font-semibold">
+      <span>Price</span>
+      <IoIosArrowForward
+        className={`transition-transform duration-300 ${
+          expanded.price ? "rotate-90 text-[#17595f]" : "rotate-0 text-[#17595f]"
+        }`}
+      />
+    </div>
+    {expanded.price && (
+      <div className="mt-2 bg-white p-4 rounded">
+        <div className="flex justify-between text-sm text-[#17595f] mb-2">
+          <span>Rs. {price[0]}</span>
+          <span>Rs. {price[1]}</span>
+        </div>
+        <input
+          type="range"
+          min="0"
+          max="2999"
+          value={price[1]}
+          onChange={(e) => setPrice([0, +e.target.value])}
+          className="w-full"
+        />
+      </div>
+    )}
+  </div>
+
+  {/* Product Type */}
+  <div className="mb-4 sm:mb-6 cursor-pointer" onClick={() => toggleExpand("productType")}>
+    <div className="flex justify-between items-center text-[#17595f] font-semibold">
+      <span>Product Type</span>
+      <IoIosArrowForward
+        className={`transition-transform duration-300 ${
+          expanded.productType ? "rotate-90 text-[#17595f]" : "rotate-0 text-[#17595f]"
+        }`}
+      />
+    </div>
+    {renderCheckboxList("productType", filters.productType)}
+  </div>
+
+  {/* More Filters */}
+  <div className="mb-4 sm:mb-6 cursor-pointer" onClick={() => toggleExpand("moreFilters")}>
+    <div className="flex justify-between items-center text-[#17595f] font-semibold">
+      <span>More Filters</span>
+      <IoIosArrowForward
+        className={`transition-transform duration-300 ${
+          expanded.moreFilters ? "rotate-90 text-[#17595f]" : "rotate-0 text-[#17595f]"
+        }`}
+      />
+    </div>
+    {renderCheckboxList("moreFilters", filters.moreFilters)}
+  </div>
+</div>
+
 
         {/* Right Section */}
+        
         <div
-          className="w-full md:w-[80%] bg-white p-6 md:p-10"
+          className="w-full md:w-[80%] bg-white  md:p-10"
           data-aos="fade-left"
         >
-          {/* Section Title */}
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-[#17595f] mb-2">
-              Explore Our Handcrafted Short Kurtas
-            </h2>
-            <p className="text-gray-600 text-sm md:text-base max-w-xl mx-auto">
-              Discover the elegance of authentic Lucknowi Chikan embroidery with
-              our latest Mulmul & Cotton collections, designed for comfort and
-              timeless style.
-            </p>
-          </div>
+        
 
+          {/* 192 PRODUCT */}
+          
+             <div className="w-full flex items-center bg-[#17595f] justify-between px-4 py-3 border-b border-gray-200">
+      {/* Left side - product count */}
+      <p className="text-sm text-white font-medium">192 products</p>
+
+      {/* Right side - dropdown */}
+      <div className="relative">
+        <select
+          value={selected}
+          onChange={(e) => setSelected(e.target.value)}
+          className="appearance-none border border-gray-300  text-sm rounded-md py-2 pl-3 pr-8 cursor-pointer bg-white text-black font-medium focus:outline-none"
+        >
+          {options.map((opt, index) => (
+            <option key={index} value={opt}>
+              {opt}
+            </option>
+          ))}
+        </select>
+
+        {/* Dropdown arrow */}
+        <span className="absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none text-black">
+          ▼
+        </span>
+      </div>
+    </div>
           {/* Product Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {visibleProducts.map((p, i) => (
@@ -729,7 +764,98 @@ const Detail_page = () => {
             </button>
           </div>
         </div>
+      
+        
       </div>
+
+      {/* fooder */}
+
+       <footer className="bg-[#17595f] text-gray-700 py-10 px-6 md:px-16">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+                  {/* Column 1 - Logo & Social Icons */}
+                  <div className="flex flex-col items-start md:items-center">
+                    {/* Logo */}
+                    <img
+                      src="https://lucknowichikan.com/cdn/shop/files/image_1.png?v=1718821398&width=540"
+                      alt="Logo"
+                      className="w-36 md:w-40 mb-4 object-contain"
+                    />
+        
+                    {/* Social Icons */}
+                    <div className="flex gap-4 text-2xl md:text-3xl">
+                      <a
+                        href="#"
+                        className="flex items-center justify-center w-10 h-10 bg-white text-[#17595f] rounded-full hover:bg-[#17595f] hover:text-white transition"
+                      >
+                        <FaInstagram />
+                      </a>
+                      <a
+                        href="#"
+                        className="flex items-center justify-center w-10 h-10 bg-white text-[#17595f] rounded-full hover:bg-[#17595f] hover:text-white transition"
+                      >
+                        <FaFacebook />
+                      </a>
+                    </div>
+                  </div>
+        
+                  {/* Column 2 - Links */}
+                  <div className="flex flex-col space-y-2 text-sm">
+                    <h3 className="text-base text-white font-semibold mb-2">Quick Links</h3>
+                    <div className="grid grid-cols-2 gap-2 md:grid-cols-1">
+                      {[
+                        "About Us",
+                        "Contact Us",
+                        "News",
+                        "FAQs",
+                        "Our Story",
+                        "Size Chart",
+                        "Privacy Policy",
+                        "Terms & Conditions",
+                        "Shipping Policy",
+                        "Refund & Return Policy",
+                      ].map((item, i) => (
+                        <a key={i} href="#" className="text-white transition hover:underline">
+                          {item}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+        
+                  {/* Column 3 - Newsletter */}
+                  <div className="text-sm flex flex-col">
+                    <h3 className="text-base text-white font-semibold mb-2">Newsletter</h3>
+                    <p className="mb-4 text-white">
+                      Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-3 w-full">
+                      <input
+                        type="email"
+                        placeholder="Enter your email"
+                        className="w-full sm:flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none text-black"
+                      />
+                      <button className="px-4 py-2 bg-white text-[#17595f] text-sm rounded-md hover:bg-[#13494d] hover:text-white transition w-full sm:w-auto">
+                        Sign Up
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </footer>
+        
+              <div className="flex flex-col sm:flex-row items-center justify-between bg-white px-6 md:px-16 py-4 gap-4 sm:gap-0">
+                {/* Left side - Copyright */}
+                <p className="text-xs text-gray-500 text-center sm:text-left">
+                  © 2025 Lucknowi Chikan. Powered by Shopify
+                </p>
+        
+                {/* Right side - Logos */}
+                <div className="flex justify-center sm:justify-end gap-2">
+                  <img
+                    src="https://lucknowichikan.com/cdn/shop/files/image_13.png?v=1718824847"
+                    alt="Payment Logo"
+                    className="h-10 object-contain"
+                  />
+                </div>
+              </div>
     </div>
   );
 };

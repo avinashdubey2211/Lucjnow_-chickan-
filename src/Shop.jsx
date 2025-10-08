@@ -79,10 +79,14 @@
 
 // export default Shop;
 import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+
 import AOS from "aos";
 import "aos/dist/aos.css";
 
 const Shop = () => {
+    const navigate = useNavigate();
+
   useEffect(() => {
     AOS.init({ duration: 1000, once: true }); // Initialize AOS
   }, []);
@@ -103,6 +107,8 @@ Explore our curated selection tailored to your unique tastes        </p>
         <div
           className="bg-[#17595f] flex flex-col items-center p-4 rounded-lg w-72"
           data-aos="fade-left"
+                onClick={() => navigate("/detail_page")}
+
         >
           <img
             src="https://lucknowichikan.com/cdn/shop/products/IMG-20221201-WA0036.jpg?v=1680907604&width=360"
@@ -122,6 +128,8 @@ Explore our curated selection tailored to your unique tastes        </p>
           className="bg-[#17595f] flex flex-col items-center p-4 rounded-lg w-72"
           data-aos="fade-up-right"
           data-aos-delay="100"
+                onClick={() => navigate("/detail_page")}
+
         >
           <img
             src="https://lucknowichikan.com/cdn/shop/files/muslin_kurta_sets_609.jpg?v=1759322289&width=360"
@@ -141,6 +149,8 @@ Explore our curated selection tailored to your unique tastes        </p>
           className="bg-[#17595f] flex flex-col items-center p-4 rounded-lg w-72"
           data-aos="fade-right"
           data-aos-delay="200"
+                onClick={() => navigate("/detail_page")}
+
         >
           <img
             src="https://lucknowichikan.com/cdn/shop/files/image00010.jpg?v=1724034646&width=360"
@@ -160,6 +170,8 @@ Explore our curated selection tailored to your unique tastes        </p>
           className="bg-[#17595f] flex flex-col items-center p-4 rounded-lg w-72"
           data-aos="fade-up-left"
           data-aos-delay="300"
+                onClick={() => navigate("/detail_page")}
+
         >
           <img
             src="https://lucknowichikan.com/cdn/shop/files/lucknow_chikan_clothes.jpg?v=1759313197&width=360"
